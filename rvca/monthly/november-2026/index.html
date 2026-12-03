@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RVCA — Email Performance · November 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{
+  --paper:#ffffff; --soft:#f5f5f3; --soft2:#fafaf8; --card:#f7f7f5;
+  --ink:#1c1c1a; --ink2:#54544f; --ink3:#8a8a84; --line:#ececea;
+  --green:#1f7a46; --green-bg:#e7f3ec; --red:#b8463b; --red-bg:#fbeceb;
+  --disp:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);
+     line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px}
+body.locked{overflow:hidden}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+small{font-size:.72em;color:var(--ink3);font-weight:500}
+
+/* delta pill */
+.d{display:inline-flex;align-items:center;gap:4px;font-family:var(--body);
+   font-weight:600;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.d.up{background:var(--green-bg);color:var(--green)}
+.d.down{background:var(--red-bg);color:var(--red)}
+.d.flat{background:var(--soft);color:var(--ink3)}
+.d small{color:inherit;opacity:.7}
+
+/* header */
+header{background:var(--paper);padding:34px 0 0}
+.balance{font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+         color:var(--ink3);font-weight:600;text-align:center;margin-bottom:26px}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:16px}
+.mark img{height:30px}
+.mark .divider{width:1px;height:34px;background:var(--line)}
+.mark .eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.mark .sub b{display:block;font-size:14px;font-weight:600;margin-top:3px}
+.period{text-align:right}
+.period .eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.period .big{font-family:var(--disp);font-weight:800;font-size:clamp(26px,4vw,38px);
+             letter-spacing:-.02em;line-height:1;margin-top:4px}
+
+/* segmented pill tabs */
+.tabs{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin:30px auto 0;
+      gap:2px}
+.tabwrap{display:flex;justify-content:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin-top:8px}
+.tab{font-family:var(--body);font-weight:600;font-size:13.5px;color:var(--ink2);
+     padding:9px 22px;border:none;background:transparent;border-radius:999px;cursor:pointer;transition:.15s}
+.tab.active{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.panel{display:none}
+.panel.active{display:block}
+section{padding:40px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* section heading */
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:26px}
+.sec-head .n{font-family:var(--disp);font-weight:800;font-size:14px;color:var(--ink3);
+             letter-spacing:.04em;flex-shrink:0}
+h2.sec{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1}
+.sec-note{color:var(--ink2);font-size:14px;margin-top:8px;line-height:1.55;max-width:660px}
+
+/* hero card (summary top) */
+.hero{background:var(--card);border-radius:var(--r);padding:34px 34px 30px;margin-bottom:22px}
+.hero .lead{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.hero .big{font-family:var(--disp);font-weight:800;font-size:clamp(42px,7vw,60px);
+           letter-spacing:-.03em;line-height:.96;margin:10px 0 8px}
+.hero .split{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.hero .cell{background:var(--paper);border-radius:var(--r-sm);padding:16px 18px}
+.hero .cell .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.hero .cell .v{font-family:var(--disp);font-weight:800;font-size:26px;line-height:1;margin:8px 0 8px}
+.hero .cell .sub{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.narr{font-size:15px;line-height:1.6;color:var(--ink2);margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.narr b{color:var(--ink);font-weight:600}
+
+/* kpi row */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--card);border-radius:var(--r-sm);padding:20px 20px 18px}
+.kpi .kl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.kpi .kv{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;margin:10px 0 10px}
+
+/* block */
+.block{margin-bottom:34px}
+.block h3{font-family:var(--disp);font-weight:800;font-size:19px;margin-bottom:16px}
+
+/* soft list rows (summary tables) */
+.rows{background:var(--card);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:1.8fr .7fr .7fr .8fr;gap:12px;align-items:center;
+     padding:14px 22px;font-size:14px}
+.row+.row{border-top:1px solid var(--line)}
+.row.head{background:var(--soft);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+          color:var(--ink3);font-weight:600}
+.row .n{font-weight:600}
+.row .m{font-family:var(--disp);font-weight:700;font-size:15px;text-align:right}
+.row.head .n{font-weight:600}.row.head .m{font-family:var(--body);font-weight:600;font-size:11px}
+.note{font-size:14px;color:var(--ink2);line-height:1.6;margin-top:16px;padding-left:2px}
+.note b{color:var(--ink);font-weight:600}
+
+/* stat card (detail metric grids) */
+.statcard{background:var(--card);border-radius:var(--r);padding:26px}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.heroes .h{background:var(--paper);border-radius:var(--r-sm);padding:20px 22px}
+.heroes .hl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.heroes .num{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1;margin:10px 0 10px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;
+      border-bottom:1px solid var(--line)}
+.mn{font-size:13.5px;color:var(--ink2)}
+.mr{display:flex;align-items:center;gap:10px}
+.mv{font-family:var(--disp);font-weight:700;font-size:15px}
+
+/* clean tables (detail) */
+.tbl-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);
+           font-weight:600;margin:26px 0 10px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
+      border-radius:var(--r);overflow:hidden;font-size:14px}
+thead th{background:var(--soft);font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+         color:var(--ink3);font-weight:600;text-align:right;padding:13px 18px}
+thead th:first-child{text-align:left}
+tbody td{padding:14px 18px;text-align:right;border-top:1px solid var(--line);
+         font-family:var(--disp);font-weight:700}
+tbody td:first-child{text-align:left;font-family:var(--body);font-weight:600;color:var(--ink)}
+tbody td.name{font-family:var(--body);font-weight:600}
+td .rank{display:inline-block;width:22px;color:var(--ink3);font-family:var(--disp)}
+td .sub{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--ink3);margin-top:2px}
+.rev-strong{color:var(--ink)}
+
+/* commentary */
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.col{background:var(--card);border-radius:var(--r);padding:20px}
+.col.w{background:var(--green-bg)}
+.col.a{background:var(--red-bg)}
+.col h3{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.04em;
+        text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.col.w h3{color:var(--green)}.col.a h3{color:var(--red)}.col.o h3{color:var(--ink2)}
+.bullet{margin-bottom:12px;font-size:13px;line-height:1.45}
+.bullet:last-child{margin-bottom:0}
+.bullet b{display:block;font-weight:600;color:var(--ink);margin-bottom:1px}
+.bullet span{color:var(--ink2)}
+
+/* callout */
+.callout{background:var(--ink);color:var(--paper);border-radius:var(--r);overflow:hidden;margin:6px 0 22px}
+.callout .bar{padding:12px 24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+              color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.12)}
+.callout .cb{padding:24px}
+.callout h4{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.15;margin-bottom:18px}
+.callout .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}
+.callout .pn{font-family:var(--disp);font-weight:800;font-size:26px;margin-bottom:6px}
+.callout .pl{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.75)}
+.callout .take{font-size:14px;line-height:1.6;color:rgba(255,255,255,.9);
+               padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.callout .take b{color:#fff;font-weight:600}
+
+/* list-health block (summary) */
+.lh{background:var(--soft2);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.lh .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.lh h4{font-family:var(--disp);font-weight:800;font-size:20px;margin:8px 0 18px}
+.lh .item{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.lh .item .dot{width:8px;height:8px;border-radius:999px;background:var(--green);margin-top:7px;flex-shrink:0}
+.lh .item .t{font-weight:600;font-size:14.5px;margin-bottom:2px}
+.lh .item .s{font-size:13.5px;color:var(--ink2);line-height:1.5}
+
+/* validation */
+.val{background:var(--card);border-radius:var(--r);padding:26px}
+.val .label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.val h3{font-family:var(--disp);font-weight:800;font-size:19px;margin-top:6px}
+.vnote{font-size:13.5px;color:var(--ink2);line-height:1.55;margin-top:8px;max-width:680px}
+.val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.val-kpi{background:var(--paper);border-radius:var(--r-sm);padding:16px}
+.val-kpi .label{font-size:10.5px;color:var(--ink3)}
+.val-kpi .num{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1;margin:8px 0 8px}
+
+/* footer + statband */
+.statband{display:grid;gap:14px;margin-bottom:22px}
+.statband .s{background:var(--card);border-radius:var(--r-sm);padding:18px 20px}
+.statband .hl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.statband .num{font-family:var(--disp);font-weight:800;font-size:26px;line-height:1;margin:9px 0 8px}
+.statband .sm{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:7px}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;
+      align-items:center;justify-content:center;padding:24px}
+#gate .card2{width:100%;max-width:360px;text-align:center;background:var(--card);
+             border-radius:24px;padding:40px 34px}
+#gate img{height:28px;margin-bottom:22px}
+#gate .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+#gate h1{font-family:var(--disp);font-weight:800;font-size:22px;margin:10px 0 22px}
+#gate .field{display:flex;gap:8px}
+#gate input{flex:1;font-family:var(--body);font-size:14px;padding:13px 16px;
+            border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+#gate input:focus{outline:none;border-color:var(--ink3)}
+#gate button{font-family:var(--body);font-weight:600;font-size:13px;padding:0 22px;border:none;
+             background:var(--ink);color:var(--paper);border-radius:999px;cursor:pointer}
+#gate .err{font-size:12px;color:var(--red);margin-top:14px;min-height:16px;font-weight:500}
+
+@media (max-width:820px){
+  .hero .split,.kpis,.comm,.callout .proofs,.val-grid{grid-template-columns:1fr 1fr}
+  .heroes,.mgrid{grid-template-columns:1fr}
+  .row{grid-template-columns:1.5fr .8fr .8fr}
+  .row .m:last-child{display:none}
+  .val-grid{grid-template-columns:1fr 1fr}
+}
+</style></head><body><div id="gate"><div class="card2"><img src="data:image/png;base64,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" alt="RVCA"><div class="eyebrow">Retention Performance</div><h1>Protected Report</h1><div class="field"><input id="pw" type="password" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()"><button onclick="unlock()">Enter</button></div><div class="err" id="err"></div></div></div><header>
+  <div class="wrap">
+    <div class="balance">Art / Sport &middot; Heritage / Progression &middot; Nature / Industry</div>
+    <div class="mast">
+      <div class="mark"><img src="data:image/png;base64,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" alt="RVCA"><div class="divider"></div>
+        <div class="sub"><span class="eyebrow">Retention Performance</span><b>Email &amp; SMS &middot; US</b></div></div>
+      <div class="period"><div class="eyebrow">Month in Review</div><div class="big">November 2026</div>
+        <div class="eyebrow" style="margin-top:5px">MoM vs October &middot; YoY vs Nov 2025</div></div>
+    </div>
+    <div class="tabwrap"><div class="tabs">
+      <button class="tab active" onclick="showTab(event,'summary')">Summary</button>
+      <button class="tab" onclick="showTab(event,'detail')">Detail</button>
+    </div></div>
+  </div>
+</header><div class="panel active" id="summary">
+<section style="border-top:none">
+  <div class="wrap">
+    <div class="hero">
+      <div class="lead">The month &middot; Klaviyo-tracked revenue</div>
+      <div class="big">$1,074,357</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="d up">&#9650; +138.6% vs October</span> <span class="d down">&#9660; &minus;40% vs Nov 2025</span></div>
+      <div class="split">
+        <div class="cell"><div class="k">Attributed to email</div><div class="v">$383K</div><div class="sub">35.64% of total <span class="d up">&#9650; +157.4% MoM</span> <span class="d down">&#9660; &minus;55.3% YoY</span></div></div>
+        <div class="cell"><div class="k">Campaigns</div><div class="v">$290K</div><div class="sub">75.82% of attr. <span class="d up">&#9650; +199.4% MoM</span> <span class="d down">&#9660; &minus;61.6% YoY</span></div></div>
+        <div class="cell"><div class="k">Automations</div><div class="v">$92.6K</div><div class="sub">24.18% of attr. <span class="d up">&#9650; +78.7% MoM</span> <span class="d down">&#9660; &minus;8.3% YoY</span></div></div>
+      </div>
+      <div class="narr">November was <b>Black Friday / Cyber Monday</b>, so the program scaled hard against a normal October: email-attributed revenue rose <b>+157% month-over-month</b>, campaigns +199% and flows +79%, as the full BFCM calendar went out. Against last year the program ran softer &mdash; attributed revenue &minus;55% YoY &mdash; and the store landed under its BFCM forecast. The event is isolated in its own breakdown below and in Detail.</div>
+    </div>
+
+    <div class="callout">
+      <div class="bar">The headline event &middot; BFCM Nov 25&ndash;30</div>
+      <div class="cb">
+        <h4>BFCM demand came in at 78% of forecast, with the gap in basket size rather than traffic</h4>
+        <div class="proofs">
+          <div><div class="pn">$683K</div><div class="pl">Net demand across the six BFCM days vs a $877K forecast &mdash; 78% of plan, about $194K short, and &minus;18% YoY.</div></div>
+          <div><div class="pn">$281.6K</div><div class="pl">Klaviyo-attributed revenue over BFCM &mdash; 38% of store demand ($230.0K campaigns, $51.6K flows).</div></div>
+          <div><div class="pn">~$91</div><div class="pl">Net AOV vs a $118.63 forecast. Order count landed near plan; the shortfall was basket size, not traffic.</div></div>
+        </div>
+        <div class="take">The read: traffic and orders held close to plan, but customers bought fewer items per order, so demand came in under forecast and below last year on the same 30%-off offer. Sunday beat plan and Cyber Monday reached 95%; Wednesday through Saturday drove the gap. Full daily breakdown, email contribution, and learnings are in the BFCM section of Detail.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Campaigns</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="kl">Recipients</div><div class="kv">4.5M</div><span class="d up">&#9650; +37.6%</span></div>
+        <div class="kpi"><div class="kl">Orders</div><div class="kv">2,558</div><span class="d up">&#9650; +237.4%</span></div>
+        <div class="kpi"><div class="kl">Revenue</div><div class="kv">$290K</div><span class="d up">&#9650; +199.4%</span></div>
+        <div class="kpi"><div class="kl">Avg order value</div><div class="kv">$110</div><span class="d down">&#9660; &minus;12%</span></div>
+      </div>
+      <div class="rows">
+        <div class="row head"><span class="n">Top sends &middot; 26 total</span><span class="m">Recipients</span><span class="m">Orders</span><span class="m">Revenue</span></div>
+        <div class="row"><span class="n">BFCM Launch &middot; Nov 25</span><span class="m">291K</span><span class="m">289</span><span class="m">$35.2K</span></div>
+        <div class="row"><span class="n">Thanksgiving Note &middot; Nov 26</span><span class="m">288K</span><span class="m">295</span><span class="m">$34.3K</span></div>
+        <div class="row"><span class="n">Cyber Monday Exclusives &middot; Nov 29</span><span class="m">285K</span><span class="m">282</span><span class="m">$30.4K</span></div>
+        <div class="row"><span class="n">Send 3 AM &middot; Nov 27</span><span class="m">288K</span><span class="m">262</span><span class="m">$28.8K</span></div>
+      </div>
+      <div class="note">Campaign revenue rose +199% MoM &mdash; the full BFCM send calendar replaced October's themed fall sends. <b>26 sends this month</b> carried the Black Friday and Cyber Monday waves, with the five largest each delivered to ~285&ndash;291K. Order value eased to $110 (&minus;12%) on the heavier promotional mix. All figures sliced by send time; pulled from the Klaviyo connector.</div>
+    </div>
+
+    <div class="block">
+      <h3>Automations</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="kl">Recipients</div><div class="kv">155,791</div><span class="d up">&#9650; +179.2%</span></div>
+        <div class="kpi"><div class="kl">Orders</div><div class="kv">841</div><span class="d up">&#9650; +108.7%</span></div>
+        <div class="kpi"><div class="kl">Revenue</div><div class="kv">$92.6K</div><span class="d up">&#9650; +78.7%</span></div>
+        <div class="kpi"><div class="kl">Avg order value</div><div class="kv">$106</div><span class="d down">&#9660; &minus;15.1%</span></div>
+      </div>
+      <div class="rows">
+        <div class="row head"><span class="n">Top automations</span><span class="m">Recipients</span><span class="m">Orders</span><span class="m">Revenue</span></div>
+        <div class="row"><span class="n">Abandoned Checkout &middot; BFCM</span><span class="m">31.7K</span><span class="m">149</span><span class="m">$15.0K</span></div>
+        <div class="row"><span class="n">Added2Cart &middot; BFCM</span><span class="m">4.5K</span><span class="m">109</span><span class="m">$13.9K</span></div>
+        <div class="row"><span class="n">Welcome Series</span><span class="m">7.28K</span><span class="m">97</span><span class="m">$11.7K</span></div>
+      </div>
+      <div class="note">Flow revenue rose +78.7% MoM to $92.6K. The lift came from <b>dedicated BFCM variants running alongside the evergreen flows</b> &mdash; BFCM Abandoned Checkout, Added2Cart, and Welcome together added roughly $40K on top of the always-on sequences. The BFCM variants are now paused (showing as Draft) post-holiday.</div>
+    </div>
+  </div>
+</section>
+</div><div class="panel" id="detail"><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">01</span><div><h2 class="sec">Klaviyo Performance Overview</h2>
+      <p class="sec-note">Total Klaviyo-tracked revenue for November, with attributed email demand split into campaigns and automations &mdash; shown month over month (vs October) and year over year (vs November 2025). Campaign and flow figures are pulled from the Klaviyo connector and tie to the client dashboard.</p></div></div>
+    <div class="hero" style="margin-bottom:22px">
+      <div class="lead">November &middot; MoM vs October &middot; YoY vs Nov 2025</div>
+      <div class="big">$1,074,357</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="d up">&#9650; +138.6% MoM</span> <span class="d down">&#9660; &minus;40% YoY</span></div>
+      <div class="split">
+        <div class="cell"><div class="k">Attributed</div><div class="v">$383K</div><div class="sub">35.64% of total <span class="d up">&#9650; +157.4% MoM</span> <span class="d down">&#9660; &minus;55.3% YoY</span></div></div>
+        <div class="cell"><div class="k">Campaigns</div><div class="v">$290K</div><div class="sub">75.82% of attr. <span class="d up">&#9650; +199.4% MoM</span> <span class="d down">&#9660; &minus;61.6% YoY</span></div></div>
+        <div class="cell"><div class="k">Automations</div><div class="v">$92.6K</div><div class="sub">24.18% of attr. <span class="d up">&#9650; +78.7% MoM</span> <span class="d down">&#9660; &minus;8.3% YoY</span></div></div>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="bar">In context &middot; the program scaled for BFCM</div>
+      <div class="cb">
+        <h4>Email scaled hard month-over-month for Black Friday; year-over-year the program ran softer</h4>
+        <div class="proofs">
+          <div><div class="pn">+157%</div><div class="pl">Email-attributed revenue MoM as the full BFCM calendar went out &mdash; campaigns +199%, flows +79%.</div></div>
+          <div><div class="pn">26 sends</div><div class="pl">November campaign volume, up from 20 in October &mdash; the Black Friday and Cyber Monday waves.</div></div>
+          <div><div class="pn">&minus;40%</div><div class="pl">Total Klaviyo-tracked revenue YoY, with BFCM store demand &minus;18% against last year on the same offer.</div></div>
+        </div>
+        <div class="take">The read: November is a sale month, so the big MoM jump is expected. The signal worth watching is year over year &mdash; the program reached a smaller audience and the BFCM event landed under both forecast and last year. The isolated BFCM breakdown below shows where the gap opened and what it was driven by.</div>
+      </div>
+    </div>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>Full BFCM calendar executed</b><span>26 campaigns plus dedicated BFCM flow variants shipped on schedule.</span></div><div class="bullet"><b>Flows scaled with traffic</b><span>Automation revenue +78.7% MoM as entries rose +179%.</span></div><div class="bullet"><b>Connector now source of truth</b><span>Campaign and flow figures pulled live and tie to the dashboard.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>Below last year</b><span>Attributed revenue &minus;55% YoY on a smaller sent audience.</span></div><div class="bullet"><b>BFCM under forecast</b><span>Store demand 78% of plan, &minus;18% YoY &mdash; detailed below.</span></div><div class="bullet"><b>Engagement rates eased</b><span>Open and click rates down on the heavier promotional volume.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Rebuild sendable audience</b><span>Grow and re-engage the list ahead of 2027 peak periods.</span></div><div class="bullet"><b>Protect deliverability</b><span>Resolve the checkout-bounce watch item flagged below.</span></div><div class="bullet"><b>Lift basket size</b><span>BFCM miss was AOV, not traffic &mdash; a merchandising and bundling lever.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">02</span><div><h2 class="sec">BFCM Deep Dive &middot; Nov 25&ndash;30</h2>
+      <p class="sec-note">The six-day Black Friday / Cyber Monday event isolated from the rest of the month. Store demand is measured against the pre-event forecast; the email and SMS contribution is pulled from the Klaviyo connector. The 30%-off sitewide offer matched last year.</p></div></div>
+    <div class="hero" style="margin-bottom:22px">
+      <div class="lead">BFCM &middot; net demand vs forecast</div>
+      <div class="big">$683K</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="d down">&#9660; &minus;18% vs last year</span> <span class="d flat">78% of $877K forecast</span></div>
+      <div class="split">
+        <div class="cell"><div class="k">Forecast</div><div class="v">$877K</div><div class="sub">assumed +20.7% YoY &middot; ~$194K short</div></div>
+        <div class="cell"><div class="k">Orders</div><div class="v">7,485</div><div class="sub">near plan &middot; net AOV ~$91 vs $118.63 fcst</div></div>
+        <div class="cell"><div class="k">Klaviyo-attributed</div><div class="v">$281.6K</div><div class="sub">38% of store &middot; $230.0K camp / $51.6K flow</div></div>
+      </div>
+    </div>
+    <div class="tbl-label" style="margin-top:0">Daily demand vs forecast</div>
+    <table><thead><tr><th>Day</th><th>Net demand</th><th>Forecast</th><th>% of forecast</th><th>vs last year</th></tr></thead><tbody>
+      <tr><td class="name">Wed Nov 25</td><td>$75.9K</td><td>$120K</td><td>63%</td><td><span class="d down">&#9660; &minus;35%</span></td></tr><tr><td class="name">Thu Nov 26</td><td>$73.2K</td><td>$107K</td><td>68%</td><td><span class="d down">&#9660; &minus;28%</span></td></tr><tr><td class="name">Fri Nov 27 &middot; Black Friday</td><td>$153.1K</td><td>$226K</td><td>68%</td><td><span class="d down">&#9660; &minus;28%</span></td></tr><tr><td class="name">Sat Nov 28</td><td>$85.9K</td><td>$129K</td><td>67%</td><td><span class="d down">&#9660; &minus;21%</span></td></tr><tr><td class="name">Sun Nov 29</td><td>$121.1K</td><td>$112K</td><td>108%</td><td><span class="d up">&#9650; +16%</span></td></tr><tr><td class="name">Mon Nov 30 &middot; Cyber Monday</td><td>$173.9K</td><td>$183K</td><td>95%</td><td><span class="d down">&#9660; &minus;9%</span></td></tr>
+      <tr><td class="name">Total &middot; Nov 25&ndash;30</td><td class="rev-strong">~$683K</td><td>$877K</td><td>78%</td><td><span class="d down">&#9660; &minus;18%</span></td></tr>
+    </tbody></table>
+    <div class="note">Order count landed near plan, so the shortfall was <b>basket size, not traffic</b> &mdash; net AOV came in about 23% under forecast as customers bought fewer items per order and last year's hero products appeared in fewer baskets. <b>Wednesday through Saturday</b> drove the gap; Sunday beat plan (108%) and Cyber Monday reached 95%. A $69.4K post-event tail followed on Dec 1&ndash;2 across 770 orders.</div>
+
+    <div class="tbl-label">BFCM email sends &middot; top 6 of 14 (by conversion value)</div>
+    <table><thead><tr><th>Campaign message</th><th>Recipients</th><th>Placed orders</th><th>Conversion value</th></tr></thead><tbody>
+      <tr><td class="name"><span class="rank">1</span>BFCM Launch<span class="sub">sent Nov 25</span></td><td>291K</td><td>289</td><td class="rev-strong">$35.2K</td></tr><tr><td class="name"><span class="rank">2</span>Thanksgiving Note<span class="sub">sent Nov 26</span></td><td>288K</td><td>295</td><td class="rev-strong">$34.3K</td></tr><tr><td class="name"><span class="rank">3</span>Cyber Monday Exclusives<span class="sub">sent Nov 29</span></td><td>285K</td><td>282</td><td class="rev-strong">$30.4K</td></tr><tr><td class="name"><span class="rank">4</span>Send 3 &middot; AM<span class="sub">sent Nov 27</span></td><td>288K</td><td>262</td><td class="rev-strong">$28.8K</td></tr><tr><td class="name"><span class="rank">5</span>Cyber Weekend &middot; AM<span class="sub">sent Nov 28</span></td><td>286K</td><td>200</td><td class="rev-strong">$21.9K</td></tr><tr><td class="name"><span class="rank">6</span>Cyber Monday Exclusives &middot; PM<span class="sub">sent Nov 29</span></td><td>239K</td><td>183</td><td class="rev-strong">$20.3K</td></tr>
+    </tbody></table>
+    <div class="note">The BFCM campaign wave reached roughly 2.98M across 14 sends and drove <b>$241K in matured attribution</b>. Per-send figures are full attribution and sum above the <b>$230.0K that landed inside the Nov 25&ndash;30 window</b> &mdash; the window total is the apples-to-apples comp with store demand and credits BFCM with 38% of the event. Figures sliced by send time; pulled from the Klaviyo connector.</div>
+
+    <div class="comm"><div class="col w"><h3>What Happened</h3><div class="bullet"><b>Traffic and orders held</b><span>Order count near plan; Sunday beat forecast and Cyber Monday hit 95%.</span></div><div class="bullet"><b>Email carried intent</b><span>$281.6K attributed, 38% of store demand over the six days.</span></div><div class="bullet"><b>Strong tail</b><span>$69.4K across 770 orders on Dec 1&ndash;2.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>Basket size missed</b><span>Net AOV ~$91 vs $118.63 forecast &mdash; fewer items per order.</span></div><div class="bullet"><b>Wed&ndash;Sat soft</b><span>The front half of the event ran 63&ndash;68% of plan.</span></div><div class="bullet"><b>Engagement below last year</b><span>Unique clickers ~&minus;49% YoY, partly a smaller sent audience.</span></div></div><div class="col o"><h3>Learnings</h3><div class="bullet"><b>Rebuild hero-product pull</b><span>Last year's top sellers under-indexed in baskets &mdash; feature them earlier.</span></div><div class="bullet"><b>Bundle for basket size</b><span>The lever is items-per-order, not traffic.</span></div><div class="bullet"><b>Deep inactives add little</b><span>Mailing ~334K lapsed profiles on Cyber Monday returned about $3K.</span></div></div></div>
+
+    <div class="callout" style="margin-top:22px">
+      <div class="bar">Deliverability watch item &middot; identified, fix in progress</div>
+      <div class="cb">
+        <h4>Bot checkouts are generating invalid abandoned-checkout sends &mdash; caught and being resolved</h4>
+        <div class="take">Since Nov 21, a wave of fake / bot checkouts has been triggering the abandoned-checkout flow to invalid addresses, producing roughly <b>3K hard bounces a day</b>. Left unaddressed, that volume of bounces is a sender-reputation risk heading through December. We flagged it, and a fix &mdash; filtering bot checkouts out of the flow trigger &mdash; is in progress. We'll confirm bounce rates have normalized in the next report.</div>
+      </div>
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">03</span><div><h2 class="sec">Campaign Review</h2>
+      <p class="sec-note">Program-wide campaign performance, month over month. November ran 26 sends against October's 20, with the BFCM waves delivered to the broad list &mdash; reach rose and conversion value nearly tripled on the promotional calendar.</p></div></div>
+    <div class="statcard">
+      <div class="heroes">
+        <div class="h"><div class="hl">Total recipients</div><div class="num">4,504,303</div><span class="d up">&#9650; +37.6% MoM</span></div>
+        <div class="h"><div class="hl">Conversion value</div><div class="num">$290,281</div><span class="d up">&#9650; +199.4% MoM</span></div>
+      </div>
+      <div class="mgrid">
+        <div class="mrow"><span class="mn">Total Recipients</span><span class="mr"><span class="mv">4.5M</span><span class="d up">&#9650; +37.6%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Conversions</span><span class="mr"><span class="mv">2,558</span><span class="d up">&#9650; +237.4%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Opens</span><span class="mr"><span class="mv">2.04M</span><span class="d down">&#9660; &minus;8.9%</span></span></div>
+        <div class="mrow"><span class="mn">Conversion Rate</span><span class="mr"><span class="mv">0.057%</span><span class="d up">&#9650; +147.8%</span></span></div>
+        <div class="mrow"><span class="mn">Open Rate</span><span class="mr"><span class="mv">45.3%</span><span class="d down">&#9660; &minus;33.8%</span></span></div>
+        <div class="mrow"><span class="mn">Conversion Value</span><span class="mr"><span class="mv">$290K</span><span class="d up">&#9650; +199.4%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Clicks</span><span class="mr"><span class="mv">23.6K</span><span class="d up">&#9650; +40.3%</span></span></div>
+        <div class="mrow"><span class="mn">Average Order Value</span><span class="mr"><span class="mv">$110</span><span class="d down">&#9660; &minus;12%</span></span></div>
+      </div>
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">04</span><div><h2 class="sec">Top Campaigns</h2>
+      <p class="sec-note">November's five largest sends beside October's, ranked by conversion value. November led with the BFCM waves to the full list; October led with fall product and the RVCA x The Cure collaboration. All figures sliced by send time.</p></div></div>
+    <div class="tbl-label">Campaigns &middot; November (top 5 of 26)</div>
+    <table><thead><tr><th>Campaign message</th><th>Recipients</th><th>Placed orders</th><th>Conversion value</th></tr></thead><tbody>
+      <tr><td class="name"><span class="rank">1</span>BFCM Launch<span class="sub">sent Nov 25</span></td><td>291K</td><td>289<span class="sub">0.10% PO rate</span></td><td class="rev-strong">$35.18K</td></tr><tr><td class="name"><span class="rank">2</span>Thanksgiving Note<span class="sub">sent Nov 26</span></td><td>288K</td><td>295<span class="sub">0.102% PO rate</span></td><td class="rev-strong">$34.33K</td></tr><tr><td class="name"><span class="rank">3</span>Cyber Monday Exclusives<span class="sub">sent Nov 29</span></td><td>285K</td><td>282<span class="sub">0.099% PO rate</span></td><td class="rev-strong">$30.36K</td></tr><tr><td class="name"><span class="rank">4</span>Send 3 &middot; AM<span class="sub">sent Nov 27</span></td><td>288K</td><td>262<span class="sub">0.091% PO rate</span></td><td class="rev-strong">$28.77K</td></tr><tr><td class="name"><span class="rank">5</span>Cyber Weekend &middot; AM<span class="sub">sent Nov 28</span></td><td>286K</td><td>200<span class="sub">0.070% PO rate</span></td><td class="rev-strong">$21.94K</td></tr>
+    </tbody></table>
+    <div class="tbl-label">Campaigns &middot; October (top 5 of 20)</div>
+    <table><thead><tr><th>Campaign message</th><th>Recipients</th><th>Placed orders</th><th>Conversion value</th></tr></thead><tbody>
+      <tr><td class="name"><span class="rank">1</span>Jackets<span class="sub">sent Oct 31</span></td><td>247K</td><td>83<span class="sub">0.034% PO rate</span></td><td class="rev-strong">$11.36K</td></tr><tr><td class="name"><span class="rank">2</span>The Cure collaboration<span class="sub">sent Oct 27</span></td><td>248K</td><td>69<span class="sub">0.028% PO rate</span></td><td class="rev-strong">$8.48K</td></tr><tr><td class="name"><span class="rank">3</span>Jackets<span class="sub">sent Oct 14</span></td><td>251K</td><td>62<span class="sub">0.025% PO rate</span></td><td class="rev-strong">$8.46K</td></tr><tr><td class="name"><span class="rank">4</span>Dayshift<span class="sub">sent Oct 16</span></td><td>212K</td><td>69<span class="sub">0.033% PO rate</span></td><td class="rev-strong">$8.36K</td></tr><tr><td class="name"><span class="rank">5</span>Flannels<span class="sub">sent Oct 11</span></td><td>214K</td><td>61<span class="sub">0.028% PO rate</span></td><td class="rev-strong">$7.83K</td></tr>
+    </tbody></table>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>BFCM waves drove reach</b><span>Five sends to ~285&ndash;291K each anchored the month.</span></div><div class="bullet"><b>Launch and Thanksgiving led</b><span>$35.2K and $34.3K &mdash; the two top sends.</span></div><div class="bullet"><b>Cyber Monday resend worked</b><span>The PM Exclusives resend added $20.3K.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>Conversion rate thin</b><span>0.057% on broad promotional sends vs engaged-segment sends.</span></div><div class="bullet"><b>Order value eased</b><span>$110 AOV, &minus;12% on the promotional mix.</span></div><div class="bullet"><b>Opens down</b><span>Open rate 45.3%, &minus;33.8% on the wider, less-engaged reach.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Tighten broad-blast targeting</b><span>Balance reach against engaged-segment efficiency.</span></div><div class="bullet"><b>Carry momentum into Dec</b><span>Holiday and gifting sends follow the BFCM peak.</span></div><div class="bullet"><b>Feature hero product earlier</b><span>Lead with proven sellers to lift basket size.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">05</span><div><h2 class="sec">Automation Review</h2>
+      <p class="sec-note">Program-wide automation performance, month over month. Flow revenue rose +78.7% as dedicated BFCM variants ran alongside the evergreen sequences and entry volume climbed with the holiday traffic.</p></div></div>
+    <div class="statcard">
+      <div class="heroes">
+        <div class="h"><div class="hl">Total recipients</div><div class="num">155,791</div><span class="d up">&#9650; +179.2% MoM</span></div>
+        <div class="h"><div class="hl">Conversion value</div><div class="num">$92,570</div><span class="d up">&#9650; +78.7% MoM</span></div>
+      </div>
+      <div class="mgrid">
+        <div class="mrow"><span class="mn">Total Recipients</span><span class="mr"><span class="mv">156K</span><span class="d up">&#9650; +179.2%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Conversions</span><span class="mr"><span class="mv">841</span><span class="d up">&#9650; +108.7%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Opens</span><span class="mr"><span class="mv">46.6K</span><span class="d up">&#9650; +73%</span></span></div>
+        <div class="mrow"><span class="mn">Conversion Rate</span><span class="mr"><span class="mv">0.66%</span><span class="d down">&#9660; &minus;11.3%</span></span></div>
+        <div class="mrow"><span class="mn">Open Rate</span><span class="mr"><span class="mv">36.5%</span><span class="d down">&#9660; &minus;26.5%</span></span></div>
+        <div class="mrow"><span class="mn">Conversion Value</span><span class="mr"><span class="mv">$92.6K</span><span class="d up">&#9650; +78.7%</span></span></div>
+        <div class="mrow"><span class="mn">Unique Clicks</span><span class="mr"><span class="mv">2.11K</span><span class="d up">&#9650; +89.9%</span></span></div>
+        <div class="mrow"><span class="mn">Average Order Value</span><span class="mr"><span class="mv">$106</span><span class="d down">&#9660; &minus;15.1%</span></span></div>
+      </div>
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">06</span><div><h2 class="sec">Top Automations</h2>
+      <p class="sec-note">November's automations beside October's, ranked by conversion value, with month-over-month movement by flow beneath. November's dedicated BFCM variants of Abandoned Checkout, Added2Cart, and Welcome were among the top earners.</p></div></div>
+    <div class="tbl-label">Automations &middot; November</div>
+    <table><thead><tr><th>Flow</th><th>Recipients</th><th>Placed orders</th><th>Conversion value</th></tr></thead><tbody>
+      <tr><td class="name"><span class="rank">1</span>Abandoned Checkout &middot; BFCM (DU)</td><td>31.7K</td><td>149<span class="sub">1.1% PO rate</span></td><td class="rev-strong">$15.01K</td></tr><tr><td class="name"><span class="rank">2</span>Added2Cart &middot; BFCM (DU)</td><td>4.5K</td><td>109<span class="sub">2.43% PO rate</span></td><td class="rev-strong">$13.90K</td></tr><tr><td class="name"><span class="rank">3</span>Welcome Series (DU)</td><td>7.28K</td><td>97<span class="sub">1.35% PO rate</span></td><td class="rev-strong">$11.68K</td></tr><tr><td class="name"><span class="rank">4</span>Abandoned Checkout (DU)</td><td>16.5K</td><td>96<span class="sub">1.44% PO rate</span></td><td class="rev-strong">$11.32K</td></tr><tr><td class="name"><span class="rank">5</span>Welcome Series &middot; BFCM (DU)</td><td>4.31K</td><td>101<span class="sub">2.37% PO rate</span></td><td class="rev-strong">$10.62K</td></tr>
+    </tbody></table>
+    <div class="tbl-label">Automations &middot; October</div>
+    <table><thead><tr><th>Flow</th><th>Recipients</th><th>Placed orders</th><th>Conversion value</th></tr></thead><tbody>
+      <tr><td class="name"><span class="rank">1</span>Welcome Series (DU)</td><td>8.03K</td><td>118<span class="sub">1.48% PO rate</span></td><td class="rev-strong">$14.10K</td></tr><tr><td class="name"><span class="rank">2</span>Abandoned Checkout (DU)</td><td>5.4K</td><td>96<span class="sub">2.44% PO rate</span></td><td class="rev-strong">$12.40K</td></tr><tr><td class="name"><span class="rank">3</span>Post-Purchase &mdash; Return (DU)</td><td>5.41K</td><td>57<span class="sub">1.06% PO rate</span></td><td class="rev-strong">$7.13K</td></tr><tr><td class="name"><span class="rank">4</span>Added2Cart (DU)</td><td>2.4K</td><td>41<span class="sub">1.71% PO rate</span></td><td class="rev-strong">$6.49K</td></tr><tr><td class="name"><span class="rank">5</span>Win-back Series</td><td>10.8K</td><td>26<span class="sub">0.241% PO rate</span></td><td class="rev-strong">$4.75K</td></tr>
+    </tbody></table>
+    <div class="tbl-label">Month-over-month movement by flow</div>
+    <table><thead><tr><th>Flow</th><th>October</th><th>November</th><th>Change</th></tr></thead><tbody>
+      <tr><td class="name">Abandoned Checkout</td><td>$12,379</td><td class="rev-strong">$26,332</td><td><span class="d up">&#9650; +$13,953</span></td></tr><tr><td class="name">Added2Cart</td><td>$6,495</td><td class="rev-strong">$19,942</td><td><span class="d up">&#9650; +$13,447</span></td></tr><tr><td class="name">Welcome Series</td><td>$14,090</td><td class="rev-strong">$22,292</td><td><span class="d up">&#9650; +$8,202</span></td></tr><tr><td class="name">Browse Abandonment</td><td>$3,022</td><td class="rev-strong">$6,688</td><td><span class="d up">&#9650; +$3,666</span></td></tr><tr><td class="name">Price Drop Notification</td><td>&mdash;</td><td class="rev-strong">$3,633</td><td><span class="d up">&#9650; reactivated</span></td></tr><tr><td class="name">DU Sunset</td><td>$153</td><td class="rev-strong">$384</td><td><span class="d up">&#9650; +$231</span></td></tr><tr><td class="name">Win-back Series</td><td>$4,749</td><td class="rev-strong">$3,564</td><td><span class="d down">&#9660; &minus;$1,185</span></td></tr><tr><td class="name">Post-Purchase &mdash; Return</td><td>$7,128</td><td class="rev-strong">$4,819</td><td><span class="d down">&#9660; &minus;$2,309</span></td></tr><tr><td class="name">Review Request</td><td>$1,569</td><td class="rev-strong">$595</td><td><span class="d down">&#9660; &minus;$974</span></td></tr><tr><td class="name">Post-Purchase &mdash; New</td><td>$4,101</td><td class="rev-strong">$1,107</td><td><span class="d down">&#9660; &minus;$2,994</span></td></tr>
+    </tbody></table>
+    <div class="note">November figures <b>combine each flow's evergreen and dedicated BFCM variant</b> so the month-over-month view is like for like. Abandoned Checkout and Added2Cart more than doubled on the BFCM variants; Post-Purchase and Review Request eased as the mix shifted toward acquisition and cart recovery during the sale. BFCM variants are now paused post-holiday.</div>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>Cart recovery surged</b><span>Abandoned Checkout +$13,953 and Added2Cart +$13,447 MoM.</span></div><div class="bullet"><b>Welcome grew</b><span>+$8,202 MoM across evergreen and BFCM variants.</span></div><div class="bullet"><b>Price Drop reactivated</b><span>$3,633 this month from a near-zero base.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>Post-Purchase softer</b><span>Return &minus;$2,309 and New &minus;$2,994 as focus shifted to the sale.</span></div><div class="bullet"><b>Win-back eased</b><span>&minus;$1,185 MoM.</span></div><div class="bullet"><b>Review Request down</b><span>&minus;$974 MoM.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Keep BFCM variants as templates</b><span>Strong performers &mdash; reuse the structure for future peaks.</span></div><div class="bullet"><b>Re-warm Post-Purchase</b><span>Lean back into retention flows post-sale.</span></div><div class="bullet"><b>Protect the checkout trigger</b><span>Resolve the bot-bounce issue affecting Abandoned Checkout.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">07</span><div><h2 class="sec">November Flow Rollup</h2>
+      <p class="sec-note">Full-month automation ranking from the Klaviyo connector (Nov 1&ndash;30), every flow that sent. Dedicated BFCM variants are tagged; they ran during the event and are now paused. This is the complete automation picture behind the top-five view above.</p></div></div>
+    <div class="statband" style="grid-template-columns:1.4fr 1fr 1fr 1fr">
+      <div class="s"><div class="hl">Total revenue &middot; November</div><div class="num">$1,074,357</div><span class="sm"><span class="d up">&#9650; +138.6% MoM</span> <span class="d down">&#9660; &minus;40% YoY</span></span></div>
+      <div class="s"><div class="hl">Attributed</div><div class="num">$383K</div><span class="sm">35.64% <span class="d up">&#9650; +157.4%</span></span></div>
+      <div class="s"><div class="hl">Campaigns</div><div class="num">$290K</div><span class="sm">75.82%</span></div>
+      <div class="s"><div class="hl">Automations</div><div class="num">$92.6K</div><span class="sm">24.18%</span></div>
+    </div>
+    <div class="tbl-label" style="margin-top:0">All automations &middot; November (by conversion value)</div>
+    <table><thead><tr><th>Flow</th><th>Deliveries</th><th>Revenue</th><th>Note</th></tr></thead><tbody>
+      <tr><td class="name">Abandoned Checkout &middot; BFCM (DU)</td><td>13,565</td><td class="rev-strong">$15,007</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Added2Cart &middot; BFCM (DU)</td><td>4,491</td><td class="rev-strong">$13,898</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Welcome Series (DU)</td><td>7,205</td><td class="rev-strong">$11,676</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Abandoned Checkout (DU)</td><td>6,664</td><td class="rev-strong">$11,325</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Welcome Series &middot; BFCM (DU)</td><td>4,261</td><td class="rev-strong">$10,616</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Added2Cart (DU)</td><td>2,450</td><td class="rev-strong">$6,044</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Post-Purchase &mdash; Return (DU)</td><td>3,715</td><td class="rev-strong">$4,819</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Browse Abandonment &middot; BFCM</td><td>7,661</td><td class="rev-strong">$4,176</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Price Drop Notification &middot; Standard</td><td>12,569</td><td class="rev-strong">$3,633</td><td><span class="d up">&#9650; +3,514%</span></td></tr><tr><td class="name">Post-Purchase &middot; BFCM</td><td>1,727</td><td class="rev-strong">$3,213</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Win-back Series</td><td>8,262</td><td class="rev-strong">$2,515</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Browse Abandonment (DU)</td><td>9,923</td><td class="rev-strong">$2,512</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Post-Purchase &mdash; New (DU)</td><td>4,150</td><td class="rev-strong">$1,107</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">Win-back Series &middot; BFCM</td><td>1,081</td><td class="rev-strong">$1,049</td><td><span class="d up">&#9650; BFCM</span></td></tr><tr><td class="name">Review Request</td><td>3,122</td><td class="rev-strong">$595</td><td><span class="d flat">&mdash;</span></td></tr><tr><td class="name">DU Sunset</td><td>36,616</td><td class="rev-strong">$384</td><td><span class="d flat">&mdash;</span></td></tr>
+    </tbody></table>
+    <div class="note">Automations totaled <b>$92,570</b> in November across both evergreen and BFCM flows, +78.7% MoM. The BFCM variants (tagged) added roughly $40K on top of the always-on sequences; they are paused now and will not appear in December unless reactivated for a future event.</div>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>Cart recovery strongest</b><span>BFCM and evergreen Abandoned Checkout together led the month.</span></div><div class="bullet"><b>Welcome compounding</b><span>$22.3K combined across both variants.</span></div><div class="bullet"><b>Price Drop reactivated</b><span>$3.6K from a dormant base.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>Post-Purchase eased</b><span>Return and New both softer MoM during the sale.</span></div><div class="bullet"><b>Sunset still minimal</b><span>$384 &mdash; tagging live, suppression held until after the holidays.</span></div><div class="bullet"><b>Checkout bounces</b><span>Bot-driven invalid sends on the Abandoned Checkout trigger.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Template the BFCM variants</b><span>Reuse the structures for future peak events.</span></div><div class="bullet"><b>Advance Sunset post-holiday</b><span>Begin suppression once the season closes.</span></div><div class="bullet"><b>Clean the checkout trigger</b><span>Filter bots to protect deliverability.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">08</span><div><h2 class="sec">Sign-Up Units &middot; Attentive</h2>
+      <p class="sec-note">Form performance for November vs October. Dedicated BFCM pop-ups ran alongside the evergreen Welcome units; impressions, sign-ups, and sign-up revenue all grew sharply on the holiday traffic. Managed on Attentive.</p></div></div>
+    <div class="statband" style="grid-template-columns:repeat(5,1fr)">
+      <div class="s"><div class="hl">Impressions</div><div class="num">454,382</div><span class="sm"><span class="d up">&#9650; +82%</span> MoM</span></div>
+      <div class="s"><div class="hl">Email subs</div><div class="num">5,064</div><span class="sm"><span class="d up">&#9650; +106%</span> MoM</span></div>
+      <div class="s"><div class="hl">Email rate</div><div class="num">1.12%</div><span class="sm"><span class="d up">&#9650; +13.1%</span> MoM</span></div>
+      <div class="s"><div class="hl">SMS subs</div><div class="num">2,421</div><span class="sm"><span class="d up">&#9650; +69%</span> MoM</span></div>
+      <div class="s"><div class="hl">Total revenue</div><div class="num">$90,307</div><span class="sm"><span class="d up">&#9650; +90%</span> MoM</span></div>
+    </div>
+    <div class="tbl-label" style="margin-top:0">By unit &middot; November</div>
+    <table><thead><tr><th>Sign-up unit</th><th>Impressions</th><th>Clicks</th><th>Email subs</th><th>Email rate</th><th>SMS subs</th></tr></thead><tbody>
+      <tr><td class="name">RVCA Welcome SMS &mdash; Interest Based Minimal<span class="sub">MOBILE</span></td><td>130,597</td><td>1,586</td><td>1,707</td><td>1.32%</td><td>1,057</td></tr><tr><td class="name">RVCA Welcome Desktop &mdash; New Full Page<span class="sub">DESKTOP</span></td><td>162,952</td><td>627</td><td>768</td><td>0.47%</td><td>386</td></tr><tr><td class="name">BFCM Pop-Up<span class="sub">MOBILE</span></td><td>105,387</td><td>1,311</td><td>2,232</td><td>2.14%</td><td>873</td></tr><tr><td class="name">BFCM Pop-Up<span class="sub">DESKTOP</span></td><td>55,446</td><td>202</td><td>357</td><td>0.65%</td><td>105</td></tr>
+    </tbody></table>
+    <div class="note">Sign-up revenue reached <b>$90.3K (+90% MoM)</b> on 867 purchases. The mobile Welcome unit remains the volume driver, while the <b>BFCM mobile pop-up converted hardest at a 2.14% email rate</b>. Email sign-up rate improved to 1.12% (+13.1%); SMS rate eased slightly to 0.54%.</div>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>Capture scaled with traffic</b><span>Impressions +82%, email subs +106%, SMS +69% MoM.</span></div><div class="bullet"><b>BFCM pop-ups converted</b><span>2.14% email rate on the mobile BFCM unit.</span></div><div class="bullet"><b>Sign-up revenue up</b><span>$90.3K, +90% MoM; 867 purchases.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>SMS rate eased</b><span>0.54%, &minus;7% as impressions outpaced opt-ins.</span></div><div class="bullet"><b>Desktop full-page lighter</b><span>0.47% email rate vs mobile's higher capture.</span></div><div class="bullet"><b>BFCM units seasonal</b><span>The pop-ups retire with the event.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Hold the holiday traffic</b><span>Keep capture high through December gifting.</span></div><div class="bullet"><b>Lift desktop conversion</b><span>Tune the full-page unit toward mobile's rate.</span></div><div class="bullet"><b>Convert new subs fast</b><span>Route BFCM sign-ups into Welcome quickly.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n">09</span><div><h2 class="sec">SMS Overview &middot; Attentive</h2>
+      <p class="sec-note">November SMS program view &mdash; list growth, sends, and revenue, month over month. BFCM drove the heaviest text volume of the year. Managed on Attentive, separate from the Klaviyo email figures above.</p></div></div>
+    <div class="statband" style="grid-template-columns:repeat(3,1fr)">
+      <div class="s"><div class="hl">Total text subscribers</div><div class="num">38,793</div><span class="sm"><span class="d up">&#9650; +0.46%</span> MoM</span></div>
+      <div class="s"><div class="hl">Text message sends</div><div class="num">345,732</div><span class="sm"><span class="d up">&#9650; +119%</span> MoM</span></div>
+      <div class="s"><div class="hl">Text revenue</div><div class="num">$194,654</div><span class="sm"><span class="d up">&#9650; +182%</span> MoM</span></div>
+    </div>
+    <div class="tbl-label" style="margin-top:0">Key metrics &middot; November vs October</div>
+    <table><thead><tr><th>Metric</th><th>October</th><th>November</th><th>Change</th></tr></thead><tbody>
+      <tr><td class="name">Total text subscribers</td><td>38,616</td><td class="rev-strong">38,793</td><td><span class="d up">&#9650; +0.46%</span></td></tr><tr><td class="name">Text opt-ins</td><td>1,468</td><td class="rev-strong">2,421</td><td><span class="d up">&#9650; +65%</span></td></tr><tr><td class="name">Email subscribers collected</td><td>2,537</td><td class="rev-strong">5,064</td><td><span class="d up">&#9650; +100%</span></td></tr><tr><td class="name">Text message sends</td><td>157,986</td><td class="rev-strong">345,732</td><td><span class="d up">&#9650; +119%</span></td></tr><tr><td class="name">Text revenue</td><td>$68,943</td><td class="rev-strong">$194,654</td><td><span class="d up">&#9650; +182%</span></td></tr><tr><td class="name">Total revenue</td><td>$69,914</td><td class="rev-strong">$195,041</td><td><span class="d up">&#9650; +179%</span></td></tr>
+    </tbody></table>
+    <div class="note">SMS more than doubled its sends (+119%) and nearly tripled revenue (<b>$194.7K, +182% MoM</b>) on the BFCM calendar. Opt-ins rose +65% and email collection +100% as the BFCM pop-ups fed both lists. The channel ran as the highest-volume month of the year.</div>
+    <div class="comm"><div class="col w"><h3>What's Working</h3><div class="bullet"><b>Revenue nearly tripled</b><span>$194.7K text revenue, +182% MoM.</span></div><div class="bullet"><b>Opt-ins surged</b><span>Text opt-ins +65%, email collection +100% MoM.</span></div><div class="bullet"><b>Volume scaled cleanly</b><span>345.7K sends, +119%, carried the BFCM push.</span></div></div><div class="col a"><h3>Needs Attention</h3><div class="bullet"><b>List growth modest</b><span>Net subscribers +0.46% as sends rose sharply.</span></div><div class="bullet"><b>Heavy send volume</b><span>Watch fatigue and opt-out rates post-peak.</span></div><div class="bullet"><b>Other revenue minimal</b><span>Non-text revenue remains a small base.</span></div></div><div class="col o"><h3>Opportunity</h3><div class="bullet"><b>Retain the BFCM opt-ins</b><span>Nurture the surge into December.</span></div><div class="bullet"><b>Balance volume with intent</b><span>Right-size send frequency after the peak.</span></div><div class="bullet"><b>Coordinate with email</b><span>Sequence SMS and email for holiday gifting.</span></div></div></div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="val">
+      <div class="label">Business validation &middot; Shopify &middot; all channels &middot; context only</div>
+      <h3>Demand backdrop</h3>
+      <p class="vnote">Not a Klaviyo metric &mdash; Shopify figures frame November across all channels (November vs October) and validate the narrative only. BFCM concentrated demand late in the month: total sales rose +153% MoM and sessions +23%, while order value eased &minus;12% as the sale compressed baskets. Orders reached 10,575 (+170%) and conversion 3.5% (+130%).</p>
+      <div class="val-grid">
+        <div class="val-kpi"><div class="label">Total sales</div><div class="num">$1.01M</div><span class="d up">&#9650; +153% MoM</span></div>
+        <div class="val-kpi"><div class="label">Gross sales</div><div class="num">$1.35M</div><span class="d up">&#9650; +197% MoM</span></div>
+        <div class="val-kpi"><div class="label">AOV</div><div class="num">$93.98</div><span class="d down">&#9660; &minus;12% MoM</span></div>
+        <div class="val-kpi"><div class="label">Sessions</div><div class="num">170,175</div><span class="d up">&#9650; +23% MoM</span></div>
+        <div class="val-kpi"><div class="label">Returning rate</div><div class="num">49.27%</div><span class="d up">&#9650; +3% MoM</span></div>
+      </div>
+    </div>
+  </div>
+</section></div><script>function showTab(e,id){document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")});document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});document.getElementById(id).classList.add("active");e.currentTarget.classList.add("active");window.scrollTo(0,0);}</script><script>document.body.classList.add("locked");function unlock(){var v=document.getElementById("pw").value.trim().toUpperCase();if(v==="SURFSUP"){document.getElementById("gate").style.display="none";document.body.classList.remove("locked");}else{document.getElementById("err").textContent="Incorrect password";document.getElementById("pw").value="";document.getElementById("pw").focus();}}window.addEventListener("load",function(){document.getElementById("pw").focus();});</script></body></html>
